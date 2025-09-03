@@ -34,10 +34,6 @@ def _fill_template(svg_template, words, key_pattern="card_{:d}", n=10):
     return Template(svg_template).safe_substitute(d)
 
 
-def _make_definition(word, definition):
-    return "<dt>{}</dt><dd>{}</dd>".format(word, definition)
-
-
 if __name__ == "__main__":
     with open(PHRASE_FILE, "r") as f:
         phrases = _get_phrases(f)
