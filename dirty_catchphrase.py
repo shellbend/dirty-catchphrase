@@ -1,6 +1,13 @@
+# /// script
+# requires-python = ">=3.13"
+# dependencies = [
+#     "pypdf2",
+# ]
+# ///
+
 #!/usr/bin/env python
 
-import os, sys
+import os
 import subprocess
 from string import Template
 
@@ -40,7 +47,7 @@ if __name__ == '__main__':
         svg_template = get_svg_template_string(f)
 
     pdf_files = []
-    for idx, pidx in enumerate(xrange(0, len(phrases), 10)):
+    for idx, pidx in enumerate(range(0, len(phrases), 10)):
         out = fill_template(svg_template, phrases[pidx:(pidx + 10)])
         filebase = 'Page_{:02d}'.format(idx + 1)
         svg = filebase + '.svg'
@@ -49,8 +56,8 @@ if __name__ == '__main__':
 
         pdf = filebase + '.pdf'
         pdf_files.append(pdf)
-        cmd_line = [INKSCAPE, '--without-gui', '--export-pdf=' + pdf, svg]
-        rtn = subprocess.check_output(' '.join(cmd_line), shell=True)
+        cmd_line = [INKSCAPE, '--without-gui', '--export-pdf', pdf, svg]
+        rtn = subprocess.check_output(cmd_line)
         os.remove(svg)
 
     merger = PdfFileMerger()
@@ -60,3 +67,4 @@ if __name__ == '__main__':
         os.remove(pdf)
 
     merger.write(PDF_FILE)
+
