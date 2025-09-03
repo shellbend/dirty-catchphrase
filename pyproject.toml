@@ -1,0 +1,9 @@
+[project]
+name = "dirty-catchphrase"
+version = "0.1.0"
+description = "Dirty catchphrase game generator"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pypdf2>=3.0.1",
+]
