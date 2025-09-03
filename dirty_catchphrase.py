@@ -20,34 +20,34 @@ PHRASE_FILE = "DirtyCatchphrasePhrases.txt"
 PDF_FILE = "DirtyCatchphraseCards.pdf"
 
 
-def get_phrases(phrasefile):
+def _get_phrases(phrasefile):
     return [p.rstrip("\n") for p in phrasefile]
 
 
-def get_svg_template_string(svgfile):
+def _get_svg_template_string(svgfile):
     return "".join(svgfile)
 
 
-def fill_template(svg_template, words, key_pattern="card_{:d}", n=10):
+def _fill_template(svg_template, words, key_pattern="card_{:d}", n=10):
     keys = [key_pattern.format(k) for k in range(1, n + 1)]
     d = dict(zip(keys, words[:n]))
     return Template(svg_template).safe_substitute(d)
 
 
-def make_definition(word, definition):
+def _make_definition(word, definition):
     return "<dt>{}</dt><dd>{}</dd>".format(word, definition)
 
 
 if __name__ == "__main__":
     with open(PHRASE_FILE, "r") as f:
-        phrases = get_phrases(f)
+        phrases = _get_phrases(f)
 
     with open(SVG_FILENAME, "r") as f:
-        svg_template = get_svg_template_string(f)
+        svg_template = _get_svg_template_string(f)
 
     pdf_files = []
     for idx, pidx in enumerate(range(0, len(phrases), 10)):
-        out = fill_template(svg_template, phrases[pidx : (pidx + 10)])
+        out = _fill_template(svg_template, phrases[pidx : (pidx + 10)])
         filebase = "Page_{:02d}".format(idx + 1)
         svg = filebase + ".svg"
         with open(svg, "w") as f:
